@@ -367,6 +367,16 @@ export function LoginPage() {
               error={!!refusal.at("password", password)}
               errorMessage={refusal.at("password", password) ?? undefined}
             />
+            {providers.passwordReset && (
+              <p className="mt-1 text-right text-sm">
+                <a
+                  href={providers.passwordReset.url}
+                  className="text-accent hover:underline"
+                >
+                  {t("auth.forgotPassword", "Forgot password?")}
+                </a>
+              </p>
+            )}
           </div>
 
           <Button

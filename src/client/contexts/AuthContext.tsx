@@ -52,6 +52,8 @@ export interface GoogleAuthProvider {
 
 export interface AuthProviders {
   google?: GoogleAuthProvider;
+  // "Forgot password" is on: the page that hosts the forgot/reset forms.
+  passwordReset?: { url: string };
 }
 
 interface AuthContextType {
@@ -155,6 +157,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           typeof data.providers.google.clientId === "string"
         ) {
           next.google = { clientId: data.providers.google.clientId };
+        }
+        if (
+          data.providers &&
+          typeof data.providers === "object" &&
+          "passwordReset" in data.providers &&
+          data.providers.passwordReset &&
+          typeof data.providers.passwordReset === "object" &&
+          "url" in data.providers.passwordReset &&
+          typeof data.providers.passwordReset.url === "string"
+        ) {
+          next.passwordReset = { url: data.providers.passwordReset.url };
         }
         setProviders(next);
         if (typeof data.setupRequired === "boolean")

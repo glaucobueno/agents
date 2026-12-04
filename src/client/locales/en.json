@@ -384,6 +384,7 @@
     "creatingAccount": "Creating account...",
     "email": "Email",
     "emailPlaceholder": "your@email.com",
+    "forgotPassword": "Forgot password?",
     "genericError": "Something went wrong. Please try again.",
     "googleSignInFailed": "Google sign-in failed",
     "hasAccount": "Already have an account?",

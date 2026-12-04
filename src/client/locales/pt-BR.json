@@ -396,6 +396,7 @@
     "creatingAccount": "Criando conta...",
     "email": "Email",
     "emailPlaceholder": "seu@email.com",
+    "forgotPassword": "Esqueci minha senha",
     "genericError": "Algo deu errado. Tente novamente.",
     "googleSignInFailed": "Falha ao entrar com o Google",
     "hasAccount": "Já tem uma conta?",
