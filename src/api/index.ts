@@ -4,6 +4,7 @@ import { FormatRegistry } from "elysia/type-system";
 import { fullFormats } from "elysia/type-system/format";
 import { adminController } from "@/api/features/admin/admin.controller";
 import { authController } from "@/api/features/auth/auth.controller";
+import { passwordResetController } from "@/api/features/auth/password-reset.controller";
 import { brandingController } from "@/api/features/branding/branding.controller";
 import { healthController } from "@/api/features/health/health.controller";
 import { i18nController } from "@/api/features/i18n/i18n.controller";
@@ -237,6 +238,7 @@ const api = new Elysia()
     }),
   )
   .use(authController)
+  .use(passwordResetController)
   .use(passkeysController)
   .use(healthController)
   .use(i18nController)

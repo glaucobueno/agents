@@ -29,6 +29,8 @@ const READABLE_STRING_FIELDS = [
   "mail.from",
   "mail.smtp.host",
   "mail.smtp.user",
+  // the page that hosts the forgot/reset forms: a public address (docs/password-reset.md).
+  "passwordReset.url",
 ];
 
 function clearStrings(obj: unknown, path = "", out: string[] = []): string[] {

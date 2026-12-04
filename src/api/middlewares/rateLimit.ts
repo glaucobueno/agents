@@ -108,7 +108,7 @@ export const mcpTransportRateLimitMiddleware = () =>
 // `GET /auth/invite` is in because it answers 200 or 404 for a token, an unauthenticated oracle;
 // every other GET stays out because a 404 spends the budget, and covering `GET /auth/login` would let
 // a crawler burn the IP-shared login budget. The rest of /auth is out on purpose: `/auth/me` is
-// polled on every page load, `/auth/password` sits behind a session (a thief could lock the owner
+// polled on every page load, `PATCH /auth/password` sits behind a session (a thief could lock the owner
 // out), and `/auth/google` needs a token Google signed.
 const CREDENTIAL_ROUTES = new Set([
   "POST /api/auth/login",
@@ -116,6 +116,9 @@ const CREDENTIAL_ROUTES = new Set([
   "POST /api/auth/setup",
   "POST /api/auth/accept-invite",
   "GET /api/auth/invite",
+  // "Forgot password": `forgot` mails a link, `reset` takes a token (docs/password-reset.md).
+  "POST /api/auth/password/forgot",
+  "POST /api/auth/password/reset",
 ]);
 
 // Passkey routes on the same budget, only while PASSKEYS_ENABLED is on: off, they answer as routes that

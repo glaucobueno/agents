@@ -31,6 +31,7 @@ import {
   upsertGoogleUser,
   verifyGoogleIdToken,
 } from "@/api/features/auth/google.service";
+import { isPasswordResetEnabled } from "@/api/features/auth/password-reset.service";
 import {
   completeSetup,
   isSetupRequired,
@@ -347,9 +348,15 @@ const baseAuthController = new Elysia({
     "/me",
     async ({ getAuthUser }) => {
       const user = await getAuthUser();
-      const providers = config.googleOAuthEnabled
-        ? { google: { clientId: config.googleClientId } }
-        : {};
+      const providers = {
+        ...(config.googleOAuthEnabled
+          ? { google: { clientId: config.googleClientId } }
+          : {}),
+        // The page that hosts the forgot/reset forms, when "forgot password" is on.
+        ...(isPasswordResetEnabled()
+          ? { passwordReset: { url: config.passwordReset.url } }
+          : {}),
+      };
       // The non-super user's tenant name (for the header chip). SUPER_ADMIN shows the selected
       // tenant instead (resolved client-side from the tenant list), so it stays null here.
       const tenantName =

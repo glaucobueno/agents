@@ -313,6 +313,7 @@
     "passwordChangedConcurrently": "A senha foi trocada em outra sessão. Entre de novo e tente outra vez.",
     "passwordChangeUnavailable": "A troca de senha não está disponível para esta conta",
     "passwordRequired": "Sua senha é obrigatória para confirmar esta ação",
+    "passwordResetInvalid": "Este link de redefinição é inválido ou expirou. Peça um novo.",
     "playgroundTurnFailed": "O turno falhou no servidor. A causa está no log do servidor, sob o id deste turno.",
     "priceOverrideDuplicate": "`model`: provedor e modelo repetidos",
     "priceOverrideModelRequired": "`model`: este provedor exige o nome de um modelo",

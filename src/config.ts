@@ -21,6 +21,7 @@ const {
   ADMIN_SIGNUP_DOMAINS,
   SIGNUP_ENABLED,
   PASSKEYS_ENABLED,
+  PASSWORD_RESET_URL,
   SETUP_TOKEN_REQUIRED,
   WEBHOOK_WORKER_ENABLED,
   WEBHOOK_WORKER_INTERVAL_MS,
@@ -362,6 +363,25 @@ const resolveMailProvider = (env: string): MailProvider => {
   return env === "production" ? "none" : "console";
 };
 
+const parsePasswordResetUrl = (raw: string | undefined): string => {
+  const value = (raw ?? "").trim();
+  if (!value) return "";
+  let url: URL;
+  try {
+    url = new URL(value);
+  } catch {
+    throw new Error(
+      `PASSWORD_RESET_URL must be an absolute http(s) URL, got "${value}".`,
+    );
+  }
+  if ((url.protocol !== "https:" && url.protocol !== "http:") || url.hash) {
+    throw new Error(
+      `PASSWORD_RESET_URL must be an http(s) URL without a #fragment, got "${value}".`,
+    );
+  }
+  return url.toString();
+};
+
 const parseMailFrom = (raw: string | undefined, required: boolean) => {
   const value = (raw ?? "").trim();
   if (!value) {
@@ -591,6 +611,10 @@ const config = {
   // passkey anywhere; passkeys stored while it was on wait in the database. The relying party is
   // PUBLIC_URL's hostname, so it must be the address people open (docs/passkeys.md).
   passkeysEnabled: PASSKEYS_ENABLED === "true",
+  // NOTE: "Forgot password" is opt-in: on only when mail is configured AND this URL is set. It is the
+  // page that hosts the forgot/reset forms (it may live on another origin, which then goes in
+  // CORS_ORIGIN); the mailed link is `<url>#token=…` (docs/password-reset.md).
+  passwordReset: { url: parsePasswordResetUrl(PASSWORD_RESET_URL) },
   // NOTE: When true (the default), the first-run /setup flow requires the token
   // printed in the server log. Disable only on trusted networks.
   setupTokenRequired: SETUP_TOKEN_REQUIRED !== "false",
