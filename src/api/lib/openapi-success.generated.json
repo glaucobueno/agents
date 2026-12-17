@@ -13867,30 +13867,31 @@
             "type": "boolean"
           },
           "providers": {
-            "anyOf": [
-              {
+            "properties": {
+              "google": {
                 "properties": {
-                  "google": {
-                    "properties": {
-                      "clientId": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "clientId"
-                    ],
-                    "type": "object"
+                  "clientId": {
+                    "type": "string"
                   }
                 },
                 "required": [
-                  "google"
+                  "clientId"
                 ],
                 "type": "object"
               },
-              {
+              "passwordReset": {
+                "properties": {
+                  "url": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "url"
+                ],
                 "type": "object"
               }
-            ]
+            },
+            "type": "object"
           },
           "setupRequired": {
             "type": "boolean"
@@ -23785,6 +23786,32 @@
         "required": [
           "challengeId",
           "options"
+        ],
+        "type": "object"
+      }
+    },
+    "POST /auth/password/forgot": {
+      "200": {
+        "properties": {
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success"
+        ],
+        "type": "object"
+      }
+    },
+    "POST /auth/password/reset": {
+      "200": {
+        "properties": {
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success"
         ],
         "type": "object"
       }

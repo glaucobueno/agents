@@ -13548,30 +13548,31 @@
                       "type": "boolean"
                     },
                     "providers": {
-                      "anyOf": [
-                        {
+                      "properties": {
+                        "google": {
                           "properties": {
-                            "google": {
-                              "properties": {
-                                "clientId": {
-                                  "type": "string"
-                                }
-                              },
-                              "required": [
-                                "clientId"
-                              ],
-                              "type": "object"
+                            "clientId": {
+                              "type": "string"
                             }
                           },
                           "required": [
-                            "google"
+                            "clientId"
                           ],
                           "type": "object"
                         },
-                        {
+                        "passwordReset": {
+                          "properties": {
+                            "url": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "url"
+                          ],
                           "type": "object"
                         }
-                      ]
+                      },
+                      "type": "object"
                     },
                     "setupRequired": {
                       "type": "boolean"
@@ -14554,57 +14555,29 @@
           }
         },
         "responses": {
-          "404": {
-            "description": "Not found.",
+          "200": {
+            "description": "OK.",
             "content": {
               "application/json": {
                 "schema": {
-                  "description": "Not found.",
-                  "type": "object",
-                  "required": [
-                    "error"
-                  ],
                   "properties": {
-                    "error": {
-                      "type": "string"
-                    },
-                    "field": {
-                      "type": "string"
-                    },
-                    "turnId": {
-                      "description": "The playground turn this refusal ended, for its lines on the Logs page (source=playground).",
-                      "type": "string"
+                    "success": {
+                      "type": "boolean"
                     }
-                  }
+                  },
+                  "required": [
+                    "success"
+                  ],
+                  "type": "object"
                 }
               }
             }
           },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
           "422": {
-            "description": "Unprocessable — the input is syntactically valid but semantically rejected.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "description": "Unprocessable — the input is syntactically valid but semantically rejected.",
-                  "type": "object",
-                  "required": [
-                    "error"
-                  ],
-                  "properties": {
-                    "error": {
-                      "type": "string"
-                    },
-                    "field": {
-                      "type": "string"
-                    },
-                    "turnId": {
-                      "description": "The playground turn this refusal ended, for its lines on the Logs page (source=playground).",
-                      "type": "string"
-                    }
-                  }
-                }
-              }
-            }
+            "$ref": "#/components/responses/Unprocessable"
           }
         },
         "operationId": "postAuthPasswordForgot"
@@ -14693,31 +14666,26 @@
           }
         },
         "responses": {
-          "404": {
-            "description": "Not found.",
+          "200": {
+            "description": "OK.",
             "content": {
               "application/json": {
                 "schema": {
-                  "description": "Not found.",
-                  "type": "object",
-                  "required": [
-                    "error"
-                  ],
                   "properties": {
-                    "error": {
-                      "type": "string"
-                    },
-                    "field": {
-                      "type": "string"
-                    },
-                    "turnId": {
-                      "description": "The playground turn this refusal ended, for its lines on the Logs page (source=playground).",
-                      "type": "string"
+                    "success": {
+                      "type": "boolean"
                     }
-                  }
+                  },
+                  "required": [
+                    "success"
+                  ],
+                  "type": "object"
                 }
               }
             }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
           },
           "410": {
             "description": "Gone — the resource has expired.",
@@ -14746,30 +14714,7 @@
             }
           },
           "422": {
-            "description": "Unprocessable — the input is syntactically valid but semantically rejected.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "description": "Unprocessable — the input is syntactically valid but semantically rejected.",
-                  "type": "object",
-                  "required": [
-                    "error"
-                  ],
-                  "properties": {
-                    "error": {
-                      "type": "string"
-                    },
-                    "field": {
-                      "type": "string"
-                    },
-                    "turnId": {
-                      "description": "The playground turn this refusal ended, for its lines on the Logs page (source=playground).",
-                      "type": "string"
-                    }
-                  }
-                }
-              }
-            }
+            "$ref": "#/components/responses/Unprocessable"
           }
         },
         "operationId": "postAuthPasswordReset"
